@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Sweeping bottles off the tabletop with a bare hand. -->
+    <uses-permission android:name="com.picovr.permission.HAND_TRACKING"/>
+    <application
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_spatial_launcher"
+        android:label="@string/app_name"
+        android:name=".platform.SpatialApplication"
+        android:roundIcon="@mipmap/ic_spatial_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Flipworks">
+        <activity
+            android:exported="true"
+            android:name=".platform.LaunchActivity"
+            android:theme="@style/Theme.Flipworks">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data
+                android:name="pico.spatial.stage.id"
+                android:value="FlipworksStage" />
+            <!-- 3 = StageStyle.Full: the workshop room replaces the real surroundings. -->
+            <meta-data
+                android:name="pico.spatial.stage.style"
+                android:value="3" />
+        </activity>
+        <meta-data
+            android:name="icon.3d.list"
+            android:resource="@array/icon_3d_list" />
+        <meta-data
+            android:name="icon.sdf.list"
+            android:resource="@array/icon_sdf_list" />
+    </application>
+</manifest>
